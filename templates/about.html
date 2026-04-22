@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}About - AI Freshness Assessment{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <h1 class="page-title">About FreshAI</h1>
+        <p class="page-subtitle">Revolutionizing Food Safety with AI</p>
+    </div>
+</section>
+
+<section class="about-section">
+    <div class="container">
+        <div class="about-content">
+            <div class="about-text">
+                <h2>Our Mission</h2>
+                <p>
+                    FreshAI is an innovative web application that leverages cutting-edge artificial intelligence 
+                    to assess the freshness and safety of food products. Our mission is to empower consumers, 
+                    retailers, and food service providers with real-time, accurate quality assessment tools 
+                    that help prevent foodborne illnesses and reduce food waste.
+                </p>
+            </div>
+        </div>
+
+        <div class="about-content">
+            <div class="about-text">
+                <h2>Technology</h2>
+                <p>
+                    At the heart of FreshAI is an Attention-Enhanced Convolutional Neural Network (CNN) that 
+                    has been trained on a comprehensive dataset of over 31,000 food images. The model combines 
+                    Spatial Attention mechanisms with traditional CNN architectures to focus on the most 
+                    relevant features when determining food quality.
+                </p>
+                <p>
+                    Our system uses Grad-CAM (Gradient-weighted Class Activation Mapping) visualization to 
+                    provide transparent insights into the AI's decision-making process, showing exactly which 
+                    parts of the image influence the freshness assessment.
+                </p>
+            </div>
+        </div>
+
+        <div class="tech-stack">
+            <h2>Technology Stack</h2>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <i class="fab fa-python"></i>
+                    <h3>Python</h3>
+                    <p>Core programming language</p>
+                </div>
+                <div class="tech-item">
+                    <i class="fas fa-brain"></i>
+                    <h3>TensorFlow/Keras</h3>
+                    <p>Deep learning framework</p>
+                </div>
+                <div class="tech-item">
+                    <i class="fas fa-flask"></i>
+                    <h3>Flask</h3>
+                    <p>Web application framework</p>
+                </div>
+                <div class="tech-item">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Grad-CAM</h3>
+                    <p>Visualization technique</p>
+                </div>
+                <div class="tech-item">
+                    <i class="fas fa-image"></i>
+                    <h3>OpenCV</h3>
+                    <p>Image processing</p>
+                </div>
+                <div class="tech-item">
+                    <i class="fas fa-database"></i>
+                    <h3>Scikit-learn</h3>
+                    <p>Machine learning utilities</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="about-content">
+            <div class="about-text">
+                <h2>Model Performance</h2>
+                <p>
+                    Our Attention-Enhanced CNN model has been trained and validated on a diverse dataset 
+                    covering 34 different food categories, including fruits, vegetables, bread, dairy, and meat. 
+                    The model achieves high accuracy across multiple food types, with particularly strong 
+                    performance on fruits like apples, bananas, mangoes, and oranges.
+                </p>
+            </div>
+        </div>
+
+        <div class="stats-section">
+            <div class="stat-card">
+                <div class="stat-number">34</div>
+                <div class="stat-label">Food Categories</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">31,889</div>
+                <div class="stat-label">Training Images</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">90%+</div>
+                <div class="stat-label">Average Accuracy</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">Real-Time</div>
+                <div class="stat-label">Prediction Speed</div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+

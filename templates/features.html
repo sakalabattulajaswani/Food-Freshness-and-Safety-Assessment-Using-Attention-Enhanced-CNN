@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}Features - AI Freshness Assessment{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <h1 class="page-title">Features</h1>
+        <p class="page-subtitle">Powerful AI Technology for Food Safety</p>
+    </div>
+</section>
+
+<section class="features-detail">
+    <div class="container">
+        <div class="feature-detail-card">
+            <div class="feature-detail-icon">
+                <i class="fas fa-brain"></i>
+            </div>
+            <h2>Attention-Enhanced CNN</h2>
+            <p>
+                Our model uses advanced Spatial Attention mechanisms that allow it to focus on the most 
+                important regions of food images. This attention mechanism helps the AI identify subtle 
+                visual cues that indicate freshness or spoilage, resulting in more accurate predictions.
+            </p>
+        </div>
+
+        <div class="feature-detail-card">
+            <div class="feature-detail-icon">
+                <i class="fas fa-eye"></i>
+            </div>
+            <h2>Grad-CAM Visualization</h2>
+            <p>
+                Get transparent insights into how the AI makes its decisions. Our Grad-CAM (Gradient-weighted 
+                Class Activation Mapping) visualization shows you exactly which parts of the image the model 
+                focuses on, displayed as a heatmap overlay. Red areas indicate high attention, while blue 
+                areas show lower attention.
+            </p>
+        </div>
+
+        <div class="feature-detail-card">
+            <div class="feature-detail-icon">
+                <i class="fas fa-bolt"></i>
+            </div>
+            <h2>Real-Time Processing</h2>
+            <p>
+                Get instant results! Our optimized model processes images in real-time, providing you with 
+                freshness assessments within seconds. No need to wait for lengthy analysis - just upload and 
+                get immediate feedback.
+            </p>
+        </div>
+
+        <div class="feature-detail-card">
+            <div class="feature-detail-icon">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <h2>Comprehensive Food Coverage</h2>
+            <p>
+                Our model supports 34 different food categories including:
+            </p>
+            <ul class="feature-list">
+                <li><strong>Fruits:</strong> Apple, Banana, Mango, Orange, Grape, Strawberry, Guava, Jujube, Pomegranate</li>
+                <li><strong>Vegetables:</strong> Bell Pepper, Carrot, Cucumber, Potato, Tomato</li>
+                <li><strong>Other:</strong> Bread, Dairy Products, Meat</li>
+            </ul>
+        </div>
+
+        <div class="feature-detail-card">
+            <div class="feature-detail-icon">
+                <i class="fas fa-chart-bar"></i>
+            </div>
+            <h2>High Accuracy Predictions</h2>
+            <p>
+                Our model has been trained on a large, diverse dataset and achieves high accuracy across 
+                multiple food types. The confidence score for each prediction helps you understand the 
+                reliability of the assessment.
+            </p>
+        </div>
+
+        <div class="feature-detail-card">
+            <div class="feature-detail-icon">
+                <i class="fas fa-mobile-alt"></i>
+            </div>
+            <h2>User-Friendly Interface</h2>
+            <p>
+                Our web application features a modern, intuitive interface that makes it easy to upload 
+                images and view results. The responsive design works seamlessly on desktop, tablet, and 
+                mobile devices.
+            </p>
+        </div>
+
+        <div class="feature-detail-card">
+            <div class="feature-detail-icon">
+                <i class="fas fa-cloud"></i>
+            </div>
+            <h2>Easy Image Upload</h2>
+            <p>
+                Simply drag and drop or click to upload your food images. We support multiple image formats 
+                including PNG, JPG, JPEG, GIF, and WEBP. The system automatically processes and analyzes 
+                your image.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-content">
+            <h2>Ready to Experience These Features?</h2>
+            <p>Start using FreshAI today and see the power of AI-driven food safety assessment</p>
+            <a href="/predict" class="btn btn-primary btn-large">
+                <i class="fas fa-rocket"></i> Try It Now
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+

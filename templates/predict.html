@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+
+{% block title %}Predict - AI Freshness Assessment{% endblock %}
+
+{% block content %}
+<section class="predict-hero">
+    <div class="container">
+        <h1 class="page-title">Food Freshness Prediction</h1>
+        <p class="page-subtitle">Upload an image to get instant AI-powered freshness assessment</p>
+    </div>
+</section>
+
+<section class="predict-section">
+    <div class="container">
+        <div class="predict-container">
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-content">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h3>Upload Food Image</h3>
+                    <p>Drag and drop or click to browse</p>
+                    <p class="upload-hint">Supports: PNG, JPG, JPEG, GIF, WEBP (Max 16MB)</p>
+                    <input type="file" id="imageInput" accept="image/*" hidden>
+                    <button class="btn btn-primary" onclick="document.getElementById('imageInput').click()">
+                        <i class="fas fa-folder-open"></i> Choose File
+                    </button>
+                </div>
+            </div>
+
+            <div class="results-area" id="resultsArea" style="display: none;">
+                <div class="results-header">
+                    <h2>Prediction Results</h2>
+                    <button class="btn btn-secondary btn-small" onclick="resetPrediction()">
+                        <i class="fas fa-redo"></i> New Prediction
+                    </button>
+                </div>
+
+                <div class="results-content">
+                    <div class="result-images">
+                        <div class="image-container">
+                            <h3>Original Image</h3>
+                            <img id="originalImage" src="" alt="Original">
+                        </div>
+                        <div class="image-container">
+                            <h3>AI Heatmap (Grad-CAM)</h3>
+                            <img id="heatmapImage" src="" alt="Heatmap">
+                        </div>
+                    </div>
+
+                    <div class="result-info">
+                        <div class="result-card" id="resultCard">
+                            <div class="result-icon">
+                                <i class="fas fa-check-circle" id="statusIcon"></i>
+                            </div>
+                            <h2 id="foodItem">-</h2>
+                            <div class="result-badge" id="statusBadge">
+                                <span id="statusText">-</span>
+                            </div>
+                            <div class="confidence-meter">
+                                <div class="confidence-label">
+                                    <span>Confidence</span>
+                                    <span id="confidenceValue">-</span>
+                                </div>
+                                <div class="confidence-bar">
+                                    <div class="confidence-fill" id="confidenceFill"></div>
+                                </div>
+                            </div>
+                            <div class="quality-info">
+                                <p><strong>Quality:</strong> <span id="qualityText">-</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="loading-area" id="loadingArea" style="display: none;">
+                <div class="loader">
+                    <div class="spinner"></div>
+                    <p>Analyzing image with AI...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="info-section">
+    <div class="container">
+        <div class="info-cards">
+            <div class="info-card">
+                <i class="fas fa-lightbulb"></i>
+                <h3>Tips for Best Results</h3>
+                <ul>
+                    <li>Use good lighting when taking photos</li>
+                    <li>Capture the entire food item clearly</li>
+                    <li>Avoid blurry or dark images</li>
+                    <li>Ensure the food item is in focus</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-info-circle"></i>
+                <h3>About Grad-CAM</h3>
+                <p>The heatmap visualization shows which parts of the image the AI model focuses on when making its prediction. Red areas indicate high attention, while blue areas indicate lower attention.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const imageInput = document.getElementById('imageInput');
+    const uploadArea = document.getElementById('uploadArea');
+    const resultsArea = document.getElementById('resultsArea');
+    const loadingArea = document.getElementById('loadingArea');
+
+    imageInput.addEventListener('change', handleImageUpload);
+    
+    uploadArea.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        uploadArea.classList.add('dragover');
+    });
+    
+    uploadArea.addEventListener('dragleave', () => {
+        uploadArea.classList.remove('dragover');
+    });
+    
+    uploadArea.addEventListener('drop', (e) => {
+        e.preventDefault();
+        uploadArea.classList.remove('dragover');
+        const files = e.dataTransfer.files;
+        if (files.length > 0) {
+            imageInput.files = files;
+            handleImageUpload({ target: { files: files } });
+        }
+    });
+
+    function handleImageUpload(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        if (!file.type.startsWith('image/')) {
+            alert('Please upload a valid image file');
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append('image', file);
+
+        uploadArea.style.display = 'none';
+        loadingArea.style.display = 'block';
+        resultsArea.style.display = 'none';
+
+        fetch('/api/predict', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            loadingArea.style.display = 'none';
+            
+            if (data.error) {
+                alert('Error: ' + data.error);
+                uploadArea.style.display = 'block';
+                return;
+            }
+
+            // Display results
+            document.getElementById('originalImage').src = data.original_image;
+            document.getElementById('heatmapImage').src = data.heatmap_image;
+            document.getElementById('foodItem').textContent = data.food_item;
+            document.getElementById('statusText').textContent = data.status;
+            document.getElementById('qualityText').textContent = data.quality;
+            document.getElementById('confidenceValue').textContent = data.confidence + '%';
+            
+            const confidenceFill = document.getElementById('confidenceFill');
+            confidenceFill.style.width = data.confidence + '%';
+
+            const resultCard = document.getElementById('resultCard');
+            const statusIcon = document.getElementById('statusIcon');
+            const statusBadge = document.getElementById('statusBadge');
+
+            if (data.status === 'Fresh') {
+                resultCard.classList.remove('rotten');
+                resultCard.classList.add('fresh');
+                statusIcon.className = 'fas fa-check-circle';
+                statusBadge.className = 'result-badge fresh-badge';
+            } else {
+                resultCard.classList.remove('fresh');
+                resultCard.classList.add('rotten');
+                statusIcon.className = 'fas fa-exclamation-triangle';
+                statusBadge.className = 'result-badge rotten-badge';
+            }
+
+            resultsArea.style.display = 'block';
+        })
+        .catch(error => {
+            loadingArea.style.display = 'none';
+            uploadArea.style.display = 'block';
+            alert('Error: ' + error.message);
+        });
+    }
+
+    function resetPrediction() {
+        imageInput.value = '';
+        uploadArea.style.display = 'block';
+        resultsArea.style.display = 'none';
+        loadingArea.style.display = 'none';
+    }
+</script>
+{% endblock %}
+
